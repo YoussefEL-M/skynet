@@ -22,7 +22,7 @@ num_workers = 1
 gpu_indices = [0]
 
 if whisper_gpu_indices is not None:
-    gpu_indices = whisper_gpu_indices.strip().split(',')
+    gpu_indices = [int(x.strip()) for x in whisper_gpu_indices.strip().split(',')]
     # one worker per gpu core
     num_workers = len(gpu_indices)
 

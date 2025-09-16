@@ -79,11 +79,12 @@ RUN cp -a /usr/local/lib/lib* ./
 
 FROM ${BASE_IMAGE_RUN}
 
-COPY --chown=jitsi:jitsi docker/run-skynet.sh /opt/
+# Copy files first
+COPY docker/run-skynet.sh /opt/
 COPY --from=ffmpeg_builder /usr/local/include /usr/local/include
 COPY --from=ffmpeg_builder /copy_libs/ /usr/local/lib/
 COPY --from=ffmpeg_builder /usr/local/lib/pkgconfig /usr/local/lib/pkgconfig
-COPY --chown=jitsi:jitsi --from=builder /app/.venv /app/.venv
+COPY --from=builder /app/.venv /app/.venv
 
 RUN \
     apt-get update && \
@@ -100,6 +101,9 @@ RUN \
 RUN \
     groupadd -g 1001 jitsi && \
     useradd -r -u 1001 -g jitsi jitsi
+
+# Now change ownership after user is created
+RUN chown -R jitsi:jitsi /opt/run-skynet.sh /app/.venv
 
 ENV \
     # https://docs.python.org/3/using/cmdline.html#envvar-PYTHONUNBUFFERED

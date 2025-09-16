@@ -33,8 +33,11 @@ def tobool(val: str | None):
 app_port = int(os.environ.get('SKYNET_PORT', 8000))
 listen_ip = os.environ.get('SKYNET_LISTEN_IP', '0.0.0.0')
 log_level = os.environ.get('LOG_LEVEL', 'DEBUG').strip().upper()
-supported_modules = {'summaries:dispatcher', 'summaries:executor', 'streaming_whisper', 'assistant'}
-enabled_modules = set(os.environ.get('ENABLED_MODULES', 'summaries:dispatcher,summaries:executor,assistant').split(','))
+supported_modules = {'summaries:dispatcher', 'summaries:executor', 'streaming_whisper', 'assistant', 'cc'}
+# Use SKYNET_MODULES environment variable (your run2.sh exports it) Praktik
+raw_modules = os.environ.get('SKYNET_MODULES', 'summaries:dispatcher,summaries:executor,assistant,streaming_whisper')
+# Split raw_modules string into a set of module names
+enabled_modules = set(m.strip() for m in raw_modules.split(',') if m.strip())
 modules = supported_modules.intersection(enabled_modules)
 file_refresh_interval = int(os.environ.get('FILE_REFRESH_INTERVAL', 30))
 
@@ -111,7 +114,7 @@ whisper_flush_interval = int(os.environ.get('WHISPER_FLUSH_BUFFER_INTERVAL', 200
 
 # jobs
 job_timeout = int(os.environ.get('JOB_TIMEOUT', 60 * 5))  # 5 minutes default
-max_concurrency = int(os.environ.get('MAX_CONCURRENCY', 10))
+max_concurrency = int(os.environ.get('MAX_CONCURRENCY', 30))
 
 # summaries
 summary_minimum_payload_length = int(os.environ.get('SUMMARY_MINIMUM_PAYLOAD_LENGTH', 100))

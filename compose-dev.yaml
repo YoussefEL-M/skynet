@@ -6,6 +6,10 @@ services:
             - REDIS_HOST=redis
             - LLAMA_PATH=/models/Llama-3.1-8B-Instruct-W8A8-Dynamic-Per-Token
             - LLAMA_N_CTX=80000
+            - WHISPER_MODEL_NAME=large-v3-turbo
+            - WHISPER_DEVICE=cuda
+            - WHISPER_COMPUTE_TYPE=int8
+            - WHISPER_GPU_INDICES=0
         platform: linux/amd64
         deploy:
           resources:
